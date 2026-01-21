@@ -1,0 +1,133 @@
+/* public/css/responsive.css */
+
+/* Tablet: 768px - 1199px */
+@media (max-width: 1199px) {
+    .container {
+        padding: 0 var(--space-6);
+    }
+    
+    .accounts-grid {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: var(--space-4);
+    }
+    
+    .form-container {
+        padding: var(--space-6);
+    }
+    
+    .images-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: var(--space-4);
+    }
+}
+
+/* Mobile: ≤ 767px */
+@media (max-width: 767px) {
+    :root {
+        --space-8: 1.5rem;
+        --space-12: 2rem;
+    }
+    
+    .container {
+        padding: 0 var(--space-4);
+    }
+    
+    /* Header Navigation */
+    .navbar {
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+    
+    .nav-links {
+        gap: var(--space-4);
+    }
+    
+    /* Grid Systems */
+    .accounts-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+    
+    .images-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+    
+    /* Form Adjustments */
+    .form-container {
+        padding: var(--space-4);
+        margin: 0 var(--space-2);
+    }
+    
+    .form-title {
+        font-size: var(--text-2xl);
+    }
+    
+    /* Card Content */
+    .card-content {
+        padding: var(--space-4);
+    }
+    
+    .account-email {
+        font-size: var(--text-base);
+    }
+    
+    /* File Upload */
+    .file-list {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+    
+    /* Buttons */
+    .btn {
+        width: 100%;
+        margin-bottom: var(--space-2);
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+}
+
+/* Small Mobile: ≤ 480px */
+@media (max-width: 480px) {
+    .marketplace-title {
+        font-size: var(--text-2xl);
+    }
+    
+    .detail-title {
+        font-size: var(--text-xl);
+    }
+    
+    .form-group {
+        margin-bottom: var(--space-4);
+    }
+    
+    .file-upload-area {
+        padding: var(--space-4);
+    }
+    
+    .file-upload-icon {
+        font-size: 2rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .header,
+    .footer,
+    .btn,
+    .file-upload-area {
+        display: none;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .account-card {
+        break-inside: avoid;
+        border: 1px solid #ddd;
+        box-shadow: none;
+    }
+}

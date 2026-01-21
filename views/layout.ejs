@@ -1,0 +1,31 @@
+<!-- views/layout.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Account Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    
+    <main class="main-content">
+        <div class="container">
+            <%- body %>
+        </div>
+    </main>
+    
+    <%- include('partials/footer') %>
+    
+    <script src="/js/main.js" defer></script>
+    <% if (typeof page !== 'undefined' && page === 'home') { %>
+        <script src="/js/carousel.js" defer></script>
+    <% } %>
+    <% if (typeof page !== 'undefined' && page === 'add') { %>
+        <script src="/js/form-validation.js" defer></script>
+    <% } %>
+</body>
+</html>

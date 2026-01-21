@@ -1,0 +1,91 @@
+<!-- views/home.ejs -->
+<%
+    // Set page variable for conditional script loading
+    const page = 'home';
+%>
+
+<% if (success) { %>
+    <div class="success-message fade-in">
+        <i class="fas fa-check-circle"></i>
+        <span>Account successfully added to the marketplace!</span>
+    </div>
+<% } %>
+
+<div class="marketplace-header">
+    <h1 class="marketplace-title">Account Marketplace</h1>
+    <p class="marketplace-subtitle">Browse and manage all available accounts</p>
+</div>
+
+<% if (accounts.length === 0) { %>
+    <div class="empty-state">
+        <div class="empty-icon">
+            <i class="fas fa-inbox fa-3x"></i>
+        </div>
+        <h3>No accounts available</h3>
+        <p>Start by adding your first account</p>
+        <a href="/add" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Account
+        </a>
+    </div>
+<% } else { %>
+    <div class="accounts-grid">
+        <% accounts.forEach(account => { %>
+            <div class="account-card" data-account-id="<%= account.id %>">
+                <!-- Card Carousel -->
+                <div class="card-carousel">
+                    <div class="carousel-images">
+                        <% if (account.images.length > 0) { %>
+                            <% account.images.slice(0, 5).forEach((image, index) => { %>
+                                <img src="<%= image %>" 
+                                     alt="Account image <%= index + 1 %>" 
+                                     class="carousel-image <%= index === 0 ? 'active' : '' %>">
+                            <% }) %>
+                        <% } else { %>
+                            <img src="/assets/placeholder.svg" alt="No images" class="carousel-image active">
+                        <% } %>
+                    </div>
+                    
+                    <% if (account.images.length > 1) { %>
+                        <div class="carousel-indicators">
+                            <% account.images.slice(0, 5).forEach((_, index) => { %>
+                                <span class="carousel-indicator <%= index === 0 ? 'active' : '' %>" 
+                                      data-index="<%= index %>"></span>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                </div>
+                
+                <!-- Card Content -->
+                <div class="card-content">
+                    <div class="account-id">ID: #<%= account.id %></div>
+                    <div class="account-email" title="<%= account.email %>"><%= account.email %></div>
+                    
+                    <div class="password-group">
+                        <div class="password-label">Google Password</div>
+                        <div class="password-value"><%= account.google_password %></div>
+                    </div>
+                    
+                    <div class="password-group">
+                        <div class="password-label">Moonton Password</div>
+                        <div class="password-value"><%= account.moonton_password %></div>
+                    </div>
+                    
+                    <div class="password-group">
+                        <div class="password-label">Secondary Password</div>
+                        <div class="password-value"><%= account.secondary_password %></div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <div class="image-count">
+                            <i class="fas fa-image"></i>
+                            <%= account.image_count || 0 %> images
+                        </div>
+                        <button class="btn btn-secondary delete-account" data-account-id="<%= account.id %>">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+<% } %>

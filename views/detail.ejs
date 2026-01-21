@@ -1,0 +1,71 @@
+<!-- views/detail.ejs -->
+<div class="detail-header">
+    <h1 class="detail-title">Account Details #<%= account.id %></h1>
+    <div class="account-info">
+        <div class="info-item">
+            <span class="info-label">Email:</span>
+            <span class="info-value"><%= account.email %></span>
+        </div>
+        <div class="info-item">
+            <span class="info-label">Added:</span>
+            <span class="info-value"><%= new Date(account.created_at).toLocaleDateString() %></span>
+        </div>
+    </div>
+</div>
+
+<div class="detail-content">
+    <div class="detail-section">
+        <h3 class="section-title">
+            <i class="fas fa-key"></i> Account Credentials
+        </h3>
+        <div class="credentials-grid">
+            <div class="credential-box">
+                <div class="credential-label">Google Password</div>
+                <div class="credential-value"><%= account.google_password %></div>
+            </div>
+            <div class="credential-box">
+                <div class="credential-label">Moonton Password</div>
+                <div class="credential-value"><%= account.moonton_password %></div>
+            </div>
+            <div class="credential-box">
+                <div class="credential-label">Secondary Password</div>
+                <div class="credential-value"><%= account.secondary_password %></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="detail-section">
+        <h3 class="section-title">
+            <i class="fas fa-images"></i> Specification Images 
+            (<%= account.images.length %>)
+        </h3>
+        
+        <% if (account.images.length === 0) { %>
+            <div class="empty-images">
+                <i class="fas fa-image fa-2x"></i>
+                <p>No images uploaded for this account</p>
+            </div>
+        <% } else { %>
+            <div class="images-grid">
+                <% account.images.forEach((image, index) => { %>
+                    <div class="image-container">
+                        <img src="<%= image %>" 
+                             alt="Specification image <%= index + 1 %>" 
+                             class="detail-image"
+                             loading="lazy">
+                        <div class="image-caption">Image <%= index + 1 %></div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+</div>
+
+<div class="detail-actions">
+    <a href="/" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Marketplace
+    </a>
+    <button class="btn btn-danger delete-account" data-account-id="<%= account.id %>">
+        <i class="fas fa-trash"></i> Delete Account
+    </button>
+</div>

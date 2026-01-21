@@ -1,0 +1,16 @@
+<!-- views/partials/header.ejs -->
+<header class="header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">AccountStock</div>
+            <div class="nav-links">
+                <a href="/" class="nav-link <%= title === 'Account Marketplace' ? 'active' : '' %>">
+                    <i class="fas fa-store"></i> Marketplace
+                </a>
+                <a href="/add" class="nav-link <%= title === 'Add New Account' ? 'active' : '' %>">
+                    <i class="fas fa-plus-circle"></i> Add Account
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>

@@ -1,0 +1,104 @@
+<!-- views/add.ejs -->
+<%
+    const page = 'add';
+%>
+
+<div class="form-container">
+    <h1 class="form-title">Add New Account</h1>
+    
+    <% if (errors && errors.length > 0) { %>
+        <div class="error-messages">
+            <% errors.forEach(error => { %>
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <%= error.msg %>
+                </div>
+            <% }) %>
+        </div>
+    <% } %>
+    
+    <form id="addAccountForm" method="POST" action="/add" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="email" class="form-label">Email Address *</label>
+            <input type="email" 
+                   id="email" 
+                   name="email" 
+                   class="form-input" 
+                   value="<%= formData.email || '' %>"
+                   placeholder="account@example.com" 
+                   required>
+        </div>
+        
+        <div class="form-group">
+            <label for="google_password" class="form-label">Google Password *</label>
+            <div class="password-input-group">
+                <input type="password" 
+                       id="google_password" 
+                       name="google_password" 
+                       class="form-input" 
+                       value="<%= formData.google_password || '' %>"
+                       placeholder="Enter Google password" 
+                       required>
+                <button type="button" class="password-toggle" data-target="google_password">Show</button>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="moonton_password" class="form-label">Moonton Password *</label>
+            <div class="password-input-group">
+                <input type="password" 
+                       id="moonton_password" 
+                       name="moonton_password" 
+                       class="form-input" 
+                       value="<%= formData.moonton_password || '' %>"
+                       placeholder="Enter Moonton password" 
+                       required>
+                <button type="button" class="password-toggle" data-target="moonton_password">Show</button>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="secondary_password" class="form-label">Secondary Password *</label>
+            <div class="password-input-group">
+                <input type="password" 
+                       id="secondary_password" 
+                       name="secondary_password" 
+                       class="form-input" 
+                       value="<%= formData.secondary_password || '' %>"
+                       placeholder="Enter secondary password" 
+                       required>
+                <button type="button" class="password-toggle" data-target="secondary_password">Show</button>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label">Account Specification Images *</label>
+            <div class="file-upload-area">
+                <label for="images" class="file-upload-label">
+                    <div class="file-upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h4>Click to upload images</h4>
+                    <p>Drag & drop or click to select files</p>
+                    <p class="file-upload-hint">Min 1 image, Max 40 images (JPEG, PNG, GIF, WebP)</p>
+                </label>
+                <input type="file" 
+                       id="images" 
+                       name="images" 
+                       multiple 
+                       accept="image/*"
+                       style="display: none;">
+            </div>
+            <div class="file-list"></div>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> Save Account
+            </button>
+            <a href="/" class="btn btn-secondary">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
